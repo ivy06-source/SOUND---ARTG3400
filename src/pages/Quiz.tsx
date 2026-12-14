@@ -188,7 +188,6 @@ export default function Quiz() {
           <>
             <div className={s.qHead}>
               <div>
-                <p className="eyebrow">Mystery sound {game!.round + 1}</p>
                 <h2 className={s.qTitle}>Where was this recorded?</h2>
               </div>
               <button type="button" className="btn" aria-pressed={hint} onClick={() => setHint((h) => !h)}>

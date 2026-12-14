@@ -1,6 +1,6 @@
 .dialog { width: min(480px, 100%); padding: 26px; gap: 18px; }
 .head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
-.title { font-size: 28px; margin-top: 6px; }
+.title { font-size: 28px; }
 .lede { color: var(--text-2); font-size: 15px; margin-top: 8px; }
 
 .recordRow {

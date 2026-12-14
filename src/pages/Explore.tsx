@@ -97,8 +97,7 @@ export default function Explore() {
         <Dialog labelledBy="about-title" onClose={() => setAbout(false)} width={520}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 12 }}>
             <div>
-              <p className="eyebrow">About</p>
-              <h2 id="about-title" style={{ fontSize: 28, marginTop: 6 }}>Discover Northeastern Sound</h2>
+              <h2 id="about-title" style={{ fontSize: 28 }}>Discover Northeastern Sound</h2>
             </div>
             <button type="button" className="icon-btn" onClick={() => setAbout(false)} aria-label="Close about">
               <X size={18} strokeWidth={1.75} />

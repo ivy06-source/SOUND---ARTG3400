@@ -420,7 +420,6 @@ export default function Journey() {
         {phase === 'plan' ? (
           <>
             <div>
-              <p className="eyebrow">Plan a route</p>
               <h2 id="journey-heading" className={s.title}>Go on a sound journey</h2>
               <p className={s.desc}>Tap two places on the map. We’ll line up the sounds you’d hear walking between them.</p>
             </div>

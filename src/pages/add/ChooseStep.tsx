@@ -77,7 +77,6 @@ export function ChooseStep({ onClose, onRecord, onUploaded }: { onClose: () => v
     <Dialog labelledBy="add-title" onClose={onClose} className={s.dialog}>
       <div className={s.head}>
         <div>
-          <p className="eyebrow">Add sound</p>
           <h2 id="add-title" className={s.title}>Add Audio</h2>
           <p className={s.lede}>Capture a moment of campus sound, then pin it where you heard it.</p>
         </div>
