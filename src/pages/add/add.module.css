@@ -1,0 +1,105 @@
+.dialog { width: min(480px, 100%); padding: 26px; gap: 18px; }
+.head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+.title { font-size: 28px; margin-top: 6px; }
+.lede { color: var(--text-2); font-size: 15px; margin-top: 8px; }
+
+.recordRow {
+  display: flex; align-items: center; gap: 16px; width: 100%;
+  padding: 14px 20px 14px 14px; text-align: left;
+  background: #141614; border: 1px solid #2a2d2a; border-radius: 18px; cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+.recordRow:hover { border-color: #3a3f3a; background: #171917; }
+.micCircle {
+  width: 56px; height: 56px; border-radius: 50%; background: var(--lime); color: var(--on-lime);
+  display: grid; place-items: center; flex: none;
+  box-shadow: 0 0 0 4px #141614, 0 0 0 5px rgba(205, 235, 123, 0.35);
+}
+.rowTitle { font-family: var(--font-head); font-weight: 600; font-size: 18px; color: var(--text-1); }
+.rowSub { color: var(--text-2); font-size: 14px; }
+.chev { margin-left: auto; color: var(--text-2); }
+
+.or { display: flex; align-items: center; gap: 16px; color: var(--text-2); font-size: 14px; letter-spacing: 0.08em; }
+.or::before, .or::after { content: ''; flex: 1; height: 1px; background: #2a2d2a; }
+
+.drop {
+  border: 1.5px dashed #3a3f3a; border-radius: 16px; padding: 24px 20px;
+  display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center;
+  transition: border-color 0.15s, background 0.15s;
+}
+.drop.over { border-color: var(--lime); background: rgba(205, 235, 123, 0.05); }
+.uploadIcon { width: 52px; height: 52px; border-radius: 14px; background: #1d201d; color: var(--lime); display: grid; place-items: center; margin-bottom: 10px; }
+.dropTitle { font-weight: 600; color: var(--text-1); font-size: 17px; }
+.dropSub { color: var(--text-2); font-size: 14px; margin-bottom: 14px; }
+
+/* Step 2 */
+.recHead { display: grid; grid-template-columns: 44px 1fr 44px; align-items: center; }
+.recHeadTitle { text-align: center; font-family: var(--font-ui); font-weight: 500; font-size: 17px; color: var(--text-1); }
+.micStage { position: relative; width: 180px; height: 180px; margin: 4px auto 0; display: grid; place-items: center; }
+.micRing { position: absolute; inset: 0; border-radius: 50%; border: 1px solid rgba(205, 235, 123, 0.22); }
+.micRing.r2 { inset: 16px; border-color: rgba(205, 235, 123, 0.3); }
+.micRing.r3 { inset: 40px; border-color: rgba(205, 235, 123, 0.5); }
+.micStage.live .micRing { animation: ring 2s ease-out infinite; }
+.micStage.live .r2 { animation-delay: 0.4s; }
+.micStage.live .r3 { animation-delay: 0.8s; }
+@keyframes ring { 0% { transform: scale(0.9); opacity: 1; } 100% { transform: scale(1.12); opacity: 0.2; } }
+.micBig {
+  width: 96px; height: 96px; border-radius: 50%; background: var(--lime); color: var(--on-lime);
+  display: grid; place-items: center; position: relative; border: 0;
+  box-shadow: 0 0 calc(10px + var(--lvl, 0) * 50px) rgba(205, 235, 123, 0.35);
+  transition: box-shadow 0.1s;
+}
+.recStatus { display: flex; align-items: center; justify-content: center; gap: 8px; font-family: var(--font-head); font-weight: 600; letter-spacing: 0.14em; font-size: 14px; }
+.recDot { width: 10px; height: 10px; border-radius: 50%; background: currentColor; }
+.recName { text-align: center; font-size: 24px; }
+.timer { text-align: center; font-family: var(--font-head); font-weight: 600; font-size: 48px; line-height: 1; color: var(--text-1); font-variant-numeric: tabular-nums; }
+.timerSub { text-align: center; color: var(--text-2); margin-top: 6px; }
+.recControls { display: flex; justify-content: center; align-items: center; gap: 22px; }
+.roundBtn { width: 64px; height: 64px; border-radius: 50%; }
+.stopBtn { min-height: 56px; padding: 0 32px; font-size: 17px; }
+.footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; border-top: 1px solid #2a2d2a; padding-top: 20px; flex-wrap: wrap; }
+.levelField { display: flex; align-items: center; gap: 14px; color: var(--text-2); }
+.select {
+  appearance: none; min-height: 44px; padding: 0 40px 0 18px; border-radius: 999px;
+  background: var(--tile) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='none' stroke='%23C4C9C3' stroke-width='2' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 16px center;
+  border: 1px solid #2f332f; color: var(--text-1); font-size: 16px; cursor: pointer;
+}
+.select:focus-visible { outline: 2px solid var(--lime); outline-offset: 2px; }
+.dbHint { color: var(--muted); font-size: 13px; text-align: center; }
+
+/* Step 3 */
+.side {
+  position: fixed; z-index: 25; left: calc(var(--edge) + 12px); top: 100px; bottom: var(--edge);
+  width: 380px; padding: 22px; display: flex; flex-direction: column; gap: 18px; overflow-y: auto;
+}
+.sideHead { display: flex; align-items: center; gap: 16px; }
+.sideTitle { font-size: 22px; flex: 1; }
+.mini { display: flex; align-items: center; gap: 14px; padding: 14px 16px; background: #101210; border: 1px solid #1f221f; border-radius: 16px; }
+.miniBody { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.miniTop { display: flex; justify-content: space-between; color: var(--text-1); font-weight: 500; gap: 8px; }
+.miniTop span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.locRow { display: flex; align-items: center; gap: 14px; padding: 14px 16px; }
+.locIcon { width: 40px; height: 40px; border-radius: 10px; background: var(--lime-bg); color: var(--lime); display: grid; place-items: center; flex: none; }
+.locName { color: var(--text-1); font-weight: 500; font-size: 16px; }
+.locSub { color: var(--text-2); font-size: 14px; }
+.linkBtn { background: none; border: 0; padding: 4px 0; color: var(--lime); font-size: 13px; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.grow { flex: 1; }
+
+.pin { position: relative; display: grid; place-items: center; width: 130px; height: 130px; pointer-events: none; }
+.pinRing { position: absolute; border-radius: 50%; border: 1.5px solid rgba(205, 235, 123, 0.55); width: 104px; height: 104px; }
+.pinRing.dashed { width: 124px; height: 124px; border-style: dashed; border-color: rgba(205, 235, 123, 0.4); }
+.pinDot { width: 46px; height: 46px; border-radius: 50%; background: #0c0d0c; border: 2px solid var(--lime); display: grid; place-items: center; }
+.pinDot::after { content: ''; width: 20px; height: 20px; border-radius: 50%; background: #f2f4ef; }
+.pinLabel {
+  position: absolute; bottom: calc(100% - 30px); white-space: nowrap;
+  background: var(--lime); color: var(--on-lime); font-weight: 600; font-size: 14px; padding: 6px 12px; border-radius: 8px;
+}
+
+@media (max-width: 720px) {
+  .title { font-size: 26px; }
+  .side { left: 0; right: 0; top: auto; bottom: 0; width: auto; max-height: 64vh; border-radius: 22px 22px 0 0; padding: 18px; gap: 14px; }
+  .micStage { width: 160px; height: 160px; }
+  .micBig { width: 88px; height: 88px; }
+  .timer { font-size: 46px; }
+  .recName { font-size: 22px; }
+}

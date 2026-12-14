@@ -1,0 +1,127 @@
+.map {
+  position: fixed;
+  inset: 0;
+  background: #0c0d0c;
+  --zs: 1;
+}
+
+/* Glow markers blend with the map and each other, so busy areas read like a heat map. */
+.glowMarker {
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+.glow {
+  --d: calc(var(--size) * var(--zs, 1));
+  width: var(--d);
+  height: var(--d);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--c) 55%, transparent) 0%,
+    color-mix(in srgb, var(--c) 28%, transparent) 30%,
+    color-mix(in srgb, var(--c) 8%, transparent) 55%,
+    transparent 70%
+  );
+  transition: opacity 0.4s ease, width 0.2s, height 0.2s;
+}
+.glow.dim {
+  opacity: 0.25;
+}
+
+.soundMarker {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  position: relative;
+  border: 0;
+  padding: 0;
+  background: none;
+  cursor: pointer;
+  border-radius: 50%;
+  transition: opacity 0.4s ease;
+}
+.soundMarker:focus-visible {
+  outline: 2px solid var(--lime);
+  outline-offset: 2px;
+}
+.soundMarker.dim {
+  opacity: 0.3;
+}
+.ring {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--c) 55%, transparent);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  width: calc(var(--r) * var(--zs, 1));
+  height: calc(var(--r) * var(--zs, 1));
+}
+.ring.outer {
+  border-color: color-mix(in srgb, var(--c) 38%, transparent);
+}
+.dot {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--c);
+  border: 3px solid #0c0d0c;
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--c) 40%, transparent);
+  position: relative;
+  transition: transform 0.15s ease;
+}
+.soundMarker:hover .dot {
+  transform: scale(1.2);
+}
+.small .dot {
+  width: 13px;
+  height: 13px;
+  border-width: 2.5px;
+}
+
+.selected .dot {
+  width: 30px;
+  height: 30px;
+  background: #f2f4ef;
+  border: 6px solid #0c0d0c;
+  box-shadow: 0 0 0 2px var(--lime);
+}
+.pulse {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 2px solid var(--lime);
+  transform: translate(-50%, -50%);
+  animation: pulse 1.8s ease-out infinite;
+  pointer-events: none;
+}
+.selected .ring {
+  border-color: color-mix(in srgb, var(--lime) 45%, transparent);
+}
+@keyframes pulse {
+  0% { transform: translate(-50%, -50%) scale(1); opacity: 0.9; }
+  100% { transform: translate(-50%, -50%) scale(1.9); opacity: 0; }
+}
+
+.placeLabel {
+  font-family: var(--font-head);
+  font-weight: 500;
+  font-size: 12px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: #8a908a;
+  white-space: pre;
+  line-height: 1.35;
+  pointer-events: none;
+  user-select: none;
+  text-shadow: 0 1px 2px #0c0d0c;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pulse { animation: none; opacity: 0.6; }
+}
