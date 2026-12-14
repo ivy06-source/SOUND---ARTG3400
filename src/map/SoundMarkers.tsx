@@ -78,7 +78,7 @@ export const SoundMarkers = memo(function SoundMarkers({
                 type="button"
                 className={cls}
                 style={vars}
-                aria-label={`${s.title}, ${s.placeName}, ${s.db} dB`}
+                aria-label={`${s.title}, ${s.placeName}`}
                 aria-pressed={selected}
                 onClick={(e) => {
                   e.stopPropagation();

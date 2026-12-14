@@ -21,7 +21,7 @@ export function SoundCard({ sound, onClose }: { sound: Sound; onClose: () => voi
       <div className={s.cardHead}>
         <div>
           <h2 id="sound-card-title" className={s.cardTitle}>{sound.title}</h2>
-          <p className={s.cardPlace}>{sound.placeName} · {sound.db} dB</p>
+          <p className={s.cardPlace}>{sound.placeName}</p>
         </div>
         <button type="button" className="icon-btn" onClick={onClose} aria-label="Close sound">
           <X size={18} strokeWidth={1.75} />

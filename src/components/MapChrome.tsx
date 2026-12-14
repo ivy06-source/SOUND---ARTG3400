@@ -6,12 +6,12 @@ import s from './ui.module.css';
 
 export function Legend() {
   return (
-    <div className={`panel ${s.legend}`} role="img" aria-label="Loudness scale: teal is quiet, about 35 dB; coral is loud, about 85 dB">
+    <div className={`panel ${s.legend}`} role="img" aria-label="Loudness scale: teal is quiet, coral is loud">
       <div className={s.legendTitle}>Loudness</div>
       <div className={s.legendBar} />
       <div className={s.legendScale}>
-        <span>Quiet · 35 dB</span>
-        <span>Loud · 85 dB</span>
+        <span>Quiet</span>
+        <span>Loud</span>
       </div>
     </div>
   );

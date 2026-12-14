@@ -510,7 +510,7 @@ export default function Journey() {
                       <>
                         <div className={s.nowTitle}>Now: {curStop.sound.title}</div>
                         <div className={s.nowSub}>
-                          {curStop.sound.placeName} · {curStop.sound.db} dB
+                          {curStop.sound.placeName}
                           {ps.key === curStop.sound.id ? ` · ${fmtTime(ps.currentTime)} / ${fmtTime(ps.duration || curStop.sound.durationSec)}` : ''}
                         </div>
                       </>
@@ -554,7 +554,7 @@ export default function Journey() {
                         <span className={`${s.num} ${isCur ? s.outline : ''}`} style={{ background: c, ['--c' as string]: c }}>{i + 1}</span>
                         <span style={{ minWidth: 0 }}>
                           <span className={s.stopTitle} style={{ display: 'block' }}>{st.sound.title}</span>
-                          <span className={s.stopSub}>{st.sound.placeName} · {st.sound.db} dB</span>
+                          <span className={s.stopSub}>{st.sound.placeName}</span>
                         </span>
                         <span className={`${s.stopState} ${isCur ? s.nowTag : ''}`}>{isCur ? 'Now' : wasHeard ? 'Heard' : ''}</span>
                       </button>

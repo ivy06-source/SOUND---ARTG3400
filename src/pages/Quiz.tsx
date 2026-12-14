@@ -235,7 +235,7 @@ export default function Quiz() {
               <div>
                 <div className={s.infoTitle}>{sound.title}</div>
                 <div className={s.infoSub}>
-                  {sound.placeName} · {sound.db} dB · {fmtDate(sound.recordedAt)}, {fmtClock(sound.recordedAt)}
+                  {sound.placeName} · {fmtDate(sound.recordedAt)}, {fmtClock(sound.recordedAt)}
                 </div>
               </div>
             </div>

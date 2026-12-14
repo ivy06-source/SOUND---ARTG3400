@@ -88,7 +88,7 @@ export function RecordStep({ recorder: r, name, level, onLevel, onBack, onClose,
       </div>
       <div>
         <div className={s.timer} role="timer" aria-label={`Elapsed ${fmtTime(r.elapsed)}`}>{fmtTime(r.elapsed)}</div>
-        <p className={s.timerSub}>of {fmtTime(r.maxSec)} max{live && r.db != null ? ` · ~${r.db} dB` : ''}</p>
+        <p className={s.timerSub}>of {fmtTime(r.maxSec)} max</p>
       </div>
 
       {failed ? (

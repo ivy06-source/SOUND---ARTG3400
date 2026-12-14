@@ -114,7 +114,7 @@ export default function Explore() {
             <li><strong>Journey</strong>: pick two places and hear the campus between them.</li>
           </ul>
           <p style={{ color: 'var(--muted)', fontSize: 13 }}>
-            dB values are estimates from phone microphones. Map data © OpenStreetMap contributors, tiles by OpenFreeMap.
+            Map data © OpenStreetMap contributors, tiles by OpenFreeMap.
           </p>
         </Dialog>
       )}
