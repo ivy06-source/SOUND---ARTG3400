@@ -483,9 +483,6 @@ export default function Journey() {
             <>
               <div className={s.lHead}>
                 <div style={{ minWidth: 0 }}>
-                  <p className={`eyebrow ${phase === 'complete' ? 'lime' : ''}`}>
-                    {phase === 'complete' ? 'Journey complete' : phase === 'paused' ? 'Paused' : 'On your journey'}
-                  </p>
                   <h2 id="journey-heading" className={s.route}>
                     {aName} → {bName}
                   </h2>

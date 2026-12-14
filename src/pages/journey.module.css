@@ -25,7 +25,7 @@
 .linkBtn { background: none; border: 0; padding: 0; color: var(--lime); font-size: 13px; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; align-self: flex-start; }
 
 .lHead { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
-.route { font-family: var(--font-head); font-weight: 600; font-size: 18px; color: var(--text-1); margin-top: 6px; }
+.route { font-family: var(--font-head); font-weight: 600; font-size: 18px; color: var(--text-1); }
 .routeSub { color: var(--text-2); font-size: 15px; }
 .now { background: #101210; border: 1px solid #1f221f; border-radius: 16px; padding: 16px 18px; display: flex; flex-direction: column; gap: 14px; }
 .nowRow { display: flex; align-items: center; gap: 16px; }

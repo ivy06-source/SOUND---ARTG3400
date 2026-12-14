@@ -34,12 +34,6 @@ interface Game {
 }
 
 export const pointsFor = (m: number) => Math.round(Math.max(0, 1000 - 1.6 * m) / 10) * 10;
-export function rating(m: number) {
-  if (m < 60) return 'Spot on!';
-  if (m < 180) return 'So close';
-  if (m < 400) return 'Not bad';
-  return 'Keep listening';
-}
 
 const loadGame = (): Game | null => {
   try {
@@ -227,7 +221,6 @@ export default function Quiz() {
           <>
             <div className={s.resultTop}>
               <div>
-                <p className="eyebrow lime">{rating(result!.metres)}</p>
                 <p className={s.metres}>
                   {fmtNum(result!.metres)} m<small>away</small>
                 </p>

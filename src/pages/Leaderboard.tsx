@@ -78,7 +78,7 @@ export default function Leaderboard() {
           <button type="button" className="icon-btn" onClick={back} aria-label="Back">
             <ChevronLeft size={20} strokeWidth={1.75} />
           </button>
-          <p className="eyebrow" style={{ textAlign: 'center' }}>Sound Quiz</p>
+          <span aria-hidden="true" />
           <button type="button" className="icon-btn" onClick={close} aria-label="Close leaderboard">
             <X size={18} strokeWidth={1.75} />
           </button>

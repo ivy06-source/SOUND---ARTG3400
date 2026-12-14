@@ -23,7 +23,7 @@
 .submit { min-width: 140px; }
 
 .resultTop { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; }
-.metres { font-family: var(--font-head); font-weight: 600; font-size: 42px; line-height: 1; color: var(--text-1); margin-top: 10px; }
+.metres { font-family: var(--font-head); font-weight: 600; font-size: 42px; line-height: 1; color: var(--text-1); }
 .metres small { font-family: var(--font-ui); font-size: 16px; font-weight: 400; color: var(--text-2); margin-left: 10px; }
 .pointsLabel { color: var(--text-2); text-align: right; }
 .points { font-family: var(--font-head); font-weight: 600; font-size: 32px; color: var(--lime); line-height: 1.1; text-align: right; }
