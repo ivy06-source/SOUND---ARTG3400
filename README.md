@@ -12,6 +12,16 @@ npm run dev        # http://localhost:5173
 npm run build      # type-check + production build into dist/
 ```
 
+## Deploy to GitHub Pages
+
+`.github/workflows/deploy.yml` builds the app and publishes it on every push to `main`.
+
+1. Push this repo to GitHub.
+2. On GitHub, open **Settings → Pages** and set **Source** to **GitHub Actions**.
+3. The first run takes about a minute. The site is then at `https://<user>.github.io/<repo-name>/`.
+
+The build uses the repo name as its base path, so a renamed repo or fork still works.
+
 ## Stack
 
 - React 18 + TypeScript + Vite, CSS modules (tokens and primitives in `src/index.css`)
